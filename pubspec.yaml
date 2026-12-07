@@ -65,6 +65,12 @@ flutter:
     - images/logo.png
     - images/logo2.png
     - images/backdrop1.png
+    - images/icon_assesment.png
+    - images/icon_history.png
+    - images/icon_practice.png
+    - images/icon_topup.png
+    - images/icon_schedule.png
+    - images/icon_profile.png
   #   - images/a_dot_ham.jpeg
 
   # An image asset can refer to one or more resolution-specific "variants", see
