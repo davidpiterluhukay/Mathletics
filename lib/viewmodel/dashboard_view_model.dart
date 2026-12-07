@@ -22,12 +22,36 @@ class DashboardViewModel extends ChangeNotifier {
   bool isLoadingProfile = false;
   bool isLoggingOut = false;
   final List<DashboardMenu> menuItems = const [
-    DashboardMenu(title: 'Practice', assetPath: 'images/icon_practice.png'),
-    DashboardMenu(title: 'Assessment', assetPath: 'images/icon_assesment.png'),
-    DashboardMenu(title: 'History', assetPath: 'images/icon_history.png'),
-    DashboardMenu(title: 'Schedule', assetPath: 'images/icon_schedule.png'),
-    DashboardMenu(title: 'Profile', assetPath: 'images/icon_profile.png'),
-    DashboardMenu(title: 'Top Up', assetPath: 'images/icon_topup.png'),
+    DashboardMenu(
+      title: 'Practice',
+      assetPath: 'images/icon_practice.png',
+      routeKey: 'practice',
+    ),
+    DashboardMenu(
+      title: 'Assessment',
+      assetPath: 'images/icon_assesment.png',
+      routeKey: 'assesment',
+    ),
+    DashboardMenu(
+      title: 'History',
+      assetPath: 'images/icon_history.png',
+      routeKey: 'history',
+    ),
+    DashboardMenu(
+      title: 'Schedule',
+      assetPath: 'images/icon_schedule.png',
+      routeKey: 'schedule',
+    ),
+    DashboardMenu(
+      title: 'Profile',
+      assetPath: 'images/icon_profile.png',
+      routeKey: 'profile',
+    ),
+    DashboardMenu(
+      title: 'Top Up',
+      assetPath: 'images/icon_topup.png',
+      routeKey: 'topup',
+    ),
   ];
 
   String? selectedMenuTitle;

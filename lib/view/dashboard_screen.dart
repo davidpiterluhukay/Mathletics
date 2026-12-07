@@ -1,7 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:mathletics/model/dashboard_menu.dart';
+import 'package:mathletics/view/assesment/assesment_dashboard.dart';
+import 'package:mathletics/view/history/history_dashboard.dart';
 import 'package:mathletics/view/login_screen.dart';
+import 'package:mathletics/view/practice/practice_dashboard.dart';
+import 'package:mathletics/view/profile/profile_dashboard.dart';
+import 'package:mathletics/view/schedule/schedule_dashboard.dart';
+import 'package:mathletics/view/topup/topup_dashboard.dart';
 import 'package:mathletics/viewmodel/dashboard_view_model.dart';
 
 class DashboardScreen extends StatefulWidget {
@@ -163,7 +169,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         return _buildMenuCard(
                           menu: menu,
                           isSelected: isSelected,
-                          onTap: () => viewModel.selectMenu(menu),
+                          onTap: () {
+                            viewModel.selectMenu(menu);
+                            _openMenuDashboard(menu);
+                          },
                         );
                       },
                     ),
@@ -175,6 +184,36 @@ class _DashboardScreenState extends State<DashboardScreen> {
         ),
       ),
     );
+  }
+
+  void _openMenuDashboard(DashboardMenu menu) {
+    final Widget destination;
+    switch (menu.routeKey) {
+      case 'practice':
+        destination = const PracticeDashboard();
+        break;
+      case 'assesment':
+        destination = const AssesmentDashboard();
+        break;
+      case 'history':
+        destination = const HistoryDashboard();
+        break;
+      case 'schedule':
+        destination = const ScheduleDashboard();
+        break;
+      case 'profile':
+        destination = const ProfileDashboard();
+        break;
+      case 'topup':
+        destination = const TopupDashboard();
+        break;
+      default:
+        return;
+    }
+
+    Navigator.of(
+      context,
+    ).push(MaterialPageRoute<void>(builder: (_) => destination));
   }
 
   Widget _buildStudentProfileCard(DashboardViewModel viewModel) {
