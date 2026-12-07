@@ -53,28 +53,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
     );
   }
 
-  IconData _genderIcon(String gender) {
-    switch (gender.toLowerCase()) {
-      case 'male':
-        return Icons.male;
-      case 'female':
-        return Icons.female;
-      default:
-        return Icons.person_outline;
-    }
-  }
-
-  String _genderLabel(String gender) {
-    switch (gender.toLowerCase()) {
-      case 'male':
-        return 'Laki-laki';
-      case 'female':
-        return 'Perempuan';
-      default:
-        return gender.isEmpty ? 'Jenis kelamin tidak tersedia' : gender;
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     const gradient = BoxDecoration(
@@ -254,8 +232,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     return Card(
       color: Colors.white,
       child: ListTile(
-        isThreeLine: true,
-        leading: CircleAvatar(child: Icon(_genderIcon(profile.gender))),
+        leading: const CircleAvatar(child: Icon(Icons.person_outline)),
         title: Text(profile.fullName),
         subtitle: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -266,7 +243,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   ? profile.email
                   : (viewModel.studentEmail ?? 'Email tidak tersedia'),
             ),
-            Text(_genderLabel(profile.gender)),
             Text(profile.schoolName),
           ],
         ),

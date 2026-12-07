@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:mathletics/model/practice_question_model.dart';
+import 'package:mathletics/view/practice/practice_basic.dart';
+import 'package:mathletics/view/practice/practice_contextual.dart';
 import 'package:mathletics/viewmodel/practice_dashboard_view_model.dart';
 
 class PracticeDashboard extends StatefulWidget {
@@ -131,8 +133,7 @@ class _PracticeDashboardState extends State<PracticeDashboard> {
     return Card(
       color: Colors.white,
       child: ListTile(
-        isThreeLine: true,
-        leading: CircleAvatar(child: Icon(_genderIcon(profile.gender))),
+        leading: const CircleAvatar(child: Icon(Icons.person_outline)),
         title: Text(profile.fullName),
         subtitle: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -143,7 +144,6 @@ class _PracticeDashboardState extends State<PracticeDashboard> {
                   ? profile.email
                   : (viewModel.studentEmail ?? 'Email tidak tersedia'),
             ),
-            Text(_genderLabel(profile.gender)),
             Text(profile.schoolName),
           ],
         ),
@@ -206,65 +206,58 @@ class _PracticeDashboardState extends State<PracticeDashboard> {
         childAspectRatio: 0.9,
       ),
       itemBuilder: (context, index) =>
-          _buildQuestionCard(viewModel.questionModels[index]),
+          _buildQuestionCard(context, viewModel.questionModels[index]),
     );
   }
 
-  Widget _buildQuestionCard(PracticeQuestionModel question) {
+  Widget _buildQuestionCard(
+    BuildContext context,
+    PracticeQuestionModel question,
+  ) {
+    final Widget destination = question.id == '0'
+        ? const PracticeContextual()
+        : const PracticeBasic();
+
     return Card(
       color: Colors.white,
+      clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: Align(
-                alignment: Alignment.topLeft,
-                child: Text(
-                  question.name,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    color: Color(0xFF203D78),
-                    fontWeight: FontWeight.bold,
+      child: InkWell(
+        onTap: () {
+          Navigator.of(
+            context,
+          ).push(MaterialPageRoute<void>(builder: (_) => destination));
+        },
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Align(
+                  alignment: Alignment.topLeft,
+                  child: Text(
+                    question.name,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      color: Color(0xFF203D78),
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ),
               ),
-            ),
-            const Divider(),
-            Text(
-              question.readableDescription,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(fontSize: 12, color: Colors.blueGrey.shade700),
-            ),
-          ],
+              const Divider(),
+              Text(
+                question.readableDescription,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(fontSize: 12, color: Colors.blueGrey.shade700),
+              ),
+            ],
+          ),
         ),
       ),
     );
-  }
-
-  IconData _genderIcon(String gender) {
-    switch (gender.toLowerCase()) {
-      case 'male':
-        return Icons.male;
-      case 'female':
-        return Icons.female;
-      default:
-        return Icons.person_outline;
-    }
-  }
-
-  String _genderLabel(String gender) {
-    switch (gender.toLowerCase()) {
-      case 'male':
-        return 'Laki-laki';
-      case 'female':
-        return 'Perempuan';
-      default:
-        return gender.isEmpty ? 'Jenis kelamin tidak tersedia' : gender;
-    }
   }
 }
