@@ -80,10 +80,7 @@ class PracticeContextualViewModel extends ChangeNotifier {
   }
 
   bool checkAnswer(String input) {
-    final submittedAnswer = num.tryParse(input.trim());
-    return submittedAnswer != null &&
-        question != null &&
-        submittedAnswer == question!.answer;
+    return question?.matchesAnswer(input) ?? false;
   }
 
   void _notifyIfActive() {

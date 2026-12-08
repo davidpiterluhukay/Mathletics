@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:mathletics/model/practice_contextual_question.dart';
+import 'package:mathletics/view/practice/practice_answer_card.dart';
 import 'package:mathletics/viewmodel/practice_contextual_view_model.dart';
 
 class PracticeContextual extends StatefulWidget {
@@ -204,56 +204,17 @@ class _PracticeContextualState extends State<PracticeContextual> {
   }
 
   Widget _buildAnswerCard(PracticeContextualViewModel viewModel) {
-    return Card(
-      color: Colors.white,
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            const Text(
-              'Jawaban',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(height: 12),
-            TextField(
-              controller: _answerController,
-              textAlign: TextAlign.center,
-              textAlignVertical: TextAlignVertical.center,
-              keyboardType: const TextInputType.numberWithOptions(
-                decimal: true,
-                signed: true,
-              ),
-              inputFormatters: [
-                FilteringTextInputFormatter.allow(RegExp(r'[-0-9.,]')),
-              ],
-              decoration: const InputDecoration(
-                hintText: 'Masukkan jawaban angka',
-                border: OutlineInputBorder(),
-              ),
-            ),
-            const SizedBox(height: 12),
-            ElevatedButton(
-              onPressed:
-                  viewModel.question == null || viewModel.isLoadingQuestion
-                  ? null
-                  : () => _checkAnswer(viewModel),
-              child: const Text('Cek Jawaban'),
-            ),
-            const SizedBox(height: 8),
-            OutlinedButton.icon(
-              onPressed: viewModel.isLoadingQuestion
-                  ? null
-                  : () {
-                      _answerController.clear();
-                      viewModel.loadQuestion();
-                    },
-              icon: const Icon(Icons.refresh),
-              label: const Text('Ganti Soal'),
-            ),
-          ],
-        ),
-      ),
+    return PracticeAnswerCard(
+      controller: _answerController,
+      canCheckAnswer: viewModel.question != null,
+      isLoadingQuestion: viewModel.isLoadingQuestion,
+      onCheckAnswer: () {
+        _checkAnswer(viewModel);
+      },
+      onChangeQuestion: () {
+        _answerController.clear();
+        viewModel.loadQuestion();
+      },
     );
   }
 

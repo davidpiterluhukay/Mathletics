@@ -7,6 +7,11 @@ class PracticeContextualQuestion {
   final String narration;
   final num answer;
 
+  bool matchesAnswer(String userInput) {
+    final submittedAnswer = num.tryParse(userInput.trim());
+    return submittedAnswer != null && submittedAnswer == answer;
+  }
+
   factory PracticeContextualQuestion.fromApiResponse(
     Map<String, dynamic> json,
   ) {

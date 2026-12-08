@@ -25,6 +25,7 @@ lib/
 - Login siswa dan penyimpanan `student_email` menggunakan `get_storage`.
 - Dashboard sederhana dan logout yang menghapus sesi.
 - Registrasi siswa dengan pilihan sekolah dari API.
+- Latihan soal kontekstual dengan pengecekan jawaban dan pemuatan soal baru dari API.
 
 ## Menjalankan aplikasi
 
@@ -41,6 +42,13 @@ Aplikasi memerlukan koneksi internet untuk mengakses API Mathletics. File `pubsp
 
 Repository yang tersedia saat ini menangani pengambilan profil dan daftar sekolah, verifikasi login, registrasi siswa, serta penyimpanan sesi. Endpoint untuk operasi ubah dan hapus data belum diberikan, sehingga CRUD backend untuk entitas lain belum dapat diselesaikan tanpa kontrak API tersebut.
 
+## AFL 3 Unit dan Widget Testing
+
+Fitur yang diuji adalah pengecekan jawaban pada latihan soal kontekstual. Unit test memeriksa method matchesAnswer() pada PracticeContextualQuestion, yang mengubah input siswa menjadi angka dan membandingkannya dengan jawaban benar. Test mencakup jawaban benar, input dengan spasi, jawaban salah, input kosong, dan input bukan angka.
+
+Widget test memeriksa kartu input jawaban: teks input rata tengah, tombol Cek Jawaban dan Ganti Soal tersedia, callback tombol berjalan saat ditekan, serta tombol pengecekan nonaktif jika soal belum dimuat.
+
+Jalankan seluruh unit test dan widget test dengan perintah: flutter test
 ## Refleksi
 
 Melalui tugas ini, saya belajar bahwa MVVM membantu memisahkan tampilan, state, dan komunikasi data. Model membuat bentuk data API lebih jelas, Repository menjadi tempat pemanggilan API dan penyimpanan sesi, sedangkan ViewModel mengatur proses seperti memuat data, login, registrasi, dan logout. Saya juga memahami bahwa `ChangeNotifierProvider` menyediakan ViewModel dan `Consumer` memperbarui tampilan ketika state berubah. Tantangan terbesar adalah menyelaraskan nama field dan format request Flutter dengan API PHP, terutama saat endpoint PHP membaca data dari request. Saya belajar memeriksa respons JSON, menangani kondisi gagal, serta menjaga agar navigasi hanya berjalan setelah operasi berhasil. Pekerjaan berikutnya adalah melengkapi fitur latihan dan assessment, lalu menambah operasi CRUD setelah endpoint backend tersedia.
