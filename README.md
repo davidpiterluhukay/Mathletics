@@ -44,7 +44,7 @@ Repository yang tersedia saat ini menangani pengambilan profil dan daftar sekola
 
 ## AFL 3 Unit dan Widget Testing
 
-Fitur yang diuji adalah pengecekan jawaban pada latihan soal kontekstual. Unit test memeriksa method matchesAnswer() pada PracticeContextualQuestion, yang mengubah input siswa menjadi angka dan membandingkannya dengan jawaban benar. Test mencakup jawaban benar, input dengan spasi, jawaban salah, input kosong, dan input bukan angka.
+Ada dua unit test yang diuji pada latihan soal kontekstual. Unit test pertama memeriksa method matchesAnswer() pada PracticeContextualQuestion, yang mengubah input siswa menjadi angka dan membandingkannya dengan jawaban benar. Test ini mencakup jawaban benar, input dengan spasi, jawaban salah, input kosong, dan input bukan angka. Unit test kedua memeriksa method fromApiResponse() untuk memastikan respons API berhasil dipetakan ke narasi dan jawaban, serta respons gagal ditangani dengan benar.
 
 Widget test memeriksa kartu input jawaban: teks input rata tengah, tombol Cek Jawaban dan Ganti Soal tersedia, callback tombol berjalan saat ditekan, serta tombol pengecekan nonaktif jika soal belum dimuat.
 
